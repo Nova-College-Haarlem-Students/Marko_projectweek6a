@@ -1,6 +1,11 @@
 <x-layout title="Vacatures overzicht">
     <h1>Vacatures overzicht</h1>
 
+    <form method="GET" action="{{ route('vacatures.index') }}">
+        <input type="text" name="zoek" placeholder="Zoek op titel..." value="{{ request('zoek') }}">
+        <button type="submit">Zoeken</button>
+    </form>
+
     @if($vacatures->isEmpty())
         <p>Geen vacatures gevonden.</p>
     @else
