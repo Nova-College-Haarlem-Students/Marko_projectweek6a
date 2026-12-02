@@ -9,6 +9,8 @@ Route::get('/', function () {
     return redirect()->route('vacatures.index');
 });
 
+Route::resource('vacatures', VacatureController::class);
+
 Route::get('/vacatures', [VacatureController::class, 'index'])->name('vacatures.index');
 Route::get('/vacatures/{vacature}', [VacatureController::class, 'show'])->name('vacatures.show');
 
