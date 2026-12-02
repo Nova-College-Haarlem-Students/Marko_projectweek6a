@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\VacatureController;
 use App\Http\Controllers\BrancheController;
+use App\Http\Controllers\BedrijvenController;
 
 Route::get('/', function () {
     return redirect()->route('vacatures.index');
@@ -13,3 +14,6 @@ Route::get('/vacatures/{vacature}', [VacatureController::class, 'show'])->name('
 
 Route::get('/branches', [BrancheController::class, 'index'])->name('branches.index');
 Route::get('/branches/{branche}', [BrancheController::class, 'show'])->name('branches.show');
+
+Route::get('/bedrijven', [BedrijvenController::class, 'index'])->name('bedrijven.index');
+Route::get('/bedrijven/{bedrijf}', [BedrijvenController::class, 'show'])->name('bedrijven.show');

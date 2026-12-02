@@ -14,7 +14,6 @@
             <a href="{{ route('vacatures.index') }}">Vacatures</a>
             <a href="{{ route('branches.index') }}">Branches</a>
             <a href="{{ route('bedrijven.index') }}">Bedrijven</a>
-            <a href="{{ route('vacatures.create') }}">Nieuwe vacature</a>
         </nav>
         <hr>
     </header>
