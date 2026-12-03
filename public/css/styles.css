@@ -1,0 +1,345 @@
+/* ==========================================================
+   Bijbaan Haarlem - stylesheet
+   Kleurenschema geïnspireerd op Indeed:
+   donkerblauw voor knoppen/links, lichtgrijze achtergrond,
+   witte "kaarten" met een dunne grijze rand.
+   ========================================================== */
+
+/* ---------- Kleuren op één plek (CSS-variabelen) ---------- */
+:root {
+    --blauw: #2557a7;          /* knoppen en links */
+    --blauw-donker: #164081;   /* hover-kleur */
+    --blauw-licht: #eef1fe;    /* lichte achtergrond, bv. tabelkop */
+    --tekst: #2d2d2d;          /* gewone tekst */
+    --tekst-grijs: #595959;    /* minder belangrijke tekst */
+    --achtergrond: #f3f2f1;    /* achtergrond van de pagina */
+    --wit: #ffffff;
+    --rand: #e4e2e0;           /* dunne randjes */
+    --rood: #a9252b;           /* verwijderen en foutmeldingen */
+    --groen: #1f662c;          /* succesmeldingen */
+    --groen-licht: #e4f7e6;
+    --rood-licht: #fef0f0;
+    --radius: 8px;             /* afgeronde hoeken */
+}
+
+/* ---------- Basis ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--tekst);
+    background-color: var(--achtergrond);
+}
+
+a {
+    color: var(--blauw);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+h1, h2 {
+    line-height: 1.25;
+}
+
+/* De <hr>-lijnen uit de layout zijn niet meer nodig: de header en footer krijgen een rand */
+header hr,
+body > hr {
+    display: none;
+}
+
+/* ---------- Header met logo en menu ---------- */
+header {
+    background-color: var(--wit);
+    border-bottom: 1px solid var(--rand);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+header h1 {
+    margin: 0;
+    padding: 16px 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--blauw);
+}
+
+header nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+header nav a {
+    color: var(--tekst);
+    font-weight: 600;
+    padding: 20px 8px;
+    border-bottom: 3px solid transparent;
+}
+
+header nav a:hover {
+    color: var(--blauw);
+    text-decoration: none;
+    border-bottom-color: var(--blauw);
+}
+
+/* Laatste menu-item ("Nieuwe vacature") als blauwe knop */
+header nav a:last-child {
+    background-color: var(--blauw);
+    color: var(--wit);
+    border-radius: var(--radius);
+    padding: 8px 16px;
+    margin: 12px 0 12px 8px;
+    border-bottom: none;
+}
+
+header nav a:last-child:hover {
+    background-color: var(--blauw-donker);
+    color: var(--wit);
+}
+
+/* ---------- Hoofdinhoud ---------- */
+main {
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+main > h1 {
+    margin-top: 0;
+    font-size: 28px;
+}
+
+/* Elk blok in de overzichten (bedrijven/branches) wordt een witte kaart */
+main > div:not(.alert) {
+    background-color: var(--wit);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+}
+
+main > div:not(.alert) h2 {
+    margin: 0 0 4px;
+    font-size: 20px;
+}
+
+main > div:not(.alert) p {
+    margin: 0;
+    color: var(--tekst-grijs);
+}
+
+/* Lijstjes met vacatures op de detailpagina's */
+main ul {
+    background-color: var(--wit);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    padding: 8px 20px 8px 40px;
+}
+
+main li {
+    padding: 6px 0;
+}
+
+/* ---------- Meldingen (success / error) ---------- */
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    font-weight: 600;
+}
+
+.alert-success {
+    background-color: var(--groen-licht);
+    color: var(--groen);
+    border: 1px solid #b8e0bd;
+}
+
+.alert-danger {
+    background-color: var(--rood-licht);
+    color: var(--rood);
+    border: 1px solid #f2c4c6;
+}
+
+/* ---------- Knoppen ---------- */
+button {
+    background-color: var(--blauw);
+    color: var(--wit);
+    border: none;
+    border-radius: var(--radius);
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--blauw-donker);
+}
+
+/* "Bewerken"-link op de detailpagina ziet eruit als een knop */
+main > a[href$="/edit"] {
+    display: inline-block;
+    background-color: var(--blauw);
+    color: var(--wit);
+    border-radius: var(--radius);
+    padding: 10px 20px;
+    font-weight: 700;
+    margin: 8px 8px 8px 0;
+}
+
+main > a[href$="/edit"]:hover {
+    background-color: var(--blauw-donker);
+    text-decoration: none;
+}
+
+/* Verwijder-formulier (heeft een onsubmit-bevestiging): rode, omlijnde knop */
+form[onsubmit] {
+    display: inline-block;
+    margin: 8px 0 24px;
+}
+
+form[onsubmit] button {
+    background-color: var(--wit);
+    color: var(--rood);
+    border: 2px solid var(--rood);
+}
+
+form[onsubmit] button:hover {
+    background-color: var(--rood);
+    color: var(--wit);
+}
+
+/* "Terug naar..."-links onderaan een pagina */
+main > a:last-child {
+    display: block;
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+/* ---------- Zoekformulier op het vacature-overzicht ---------- */
+form[method="GET"] {
+    display: flex;
+    gap: 8px;
+    background-color: var(--wit);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 24px;
+}
+
+form[method="GET"] input {
+    flex: 1;
+}
+
+/* ---------- Formulieren (nieuw / bewerken) ---------- */
+form[method="POST"]:not([onsubmit]) {
+    background-color: var(--wit);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    padding: 24px;
+}
+
+.mb-3 {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    font-family: inherit;
+    color: var(--tekst);
+    background-color: var(--wit);
+    border: 1px solid #949494;
+    border-radius: var(--radius);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--blauw);
+    box-shadow: 0 0 0 2px var(--blauw-licht);
+}
+
+/* Foutmelding onder een veld */
+.invalid-feedback {
+    color: var(--rood);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* "Annuleren"-link naast de opslaan-knop */
+form a {
+    margin-left: 16px;
+    font-weight: 600;
+}
+
+/* ---------- Tabel met vacatures ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--wit);
+    border: 1px solid var(--rand);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+th,
+td {
+    border: none;
+    border-bottom: 1px solid var(--rand);
+    padding: 12px 16px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--blauw-licht);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--tekst-grijs);
+}
+
+tbody tr:hover {
+    background-color: #fafafa;
+}
+
+td a {
+    font-weight: 700;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    text-align: center;
+    color: var(--tekst-grijs);
+    font-size: 14px;
+    border-top: 1px solid var(--rand);
+    background-color: var(--wit);
+    padding: 16px;
+    margin-top: 48px;
+}
+
+footer p {
+    margin: 0;
+}
