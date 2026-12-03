@@ -6,24 +6,29 @@ use App\Models\Bedrijf;
 use App\Models\Branche;
 use App\Models\Vacature;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class VacatureController extends Controller
 {
-    public function index(Request $request)
-    {
-        // eager loading: branche en bedrijf in één keer meeladen (H5)
-        $query = Vacature::with(['branche', 'bedrijf']);
+   public function index(Request $request)
+{
+    $vacatures = Vacature::with(['branche', 'bedrijf'])->get();
+    $zoek = Str::lower(Str::ascii($request->zoek ?? ''));
 
-        // zoeken op titel (H7 opdracht 5)
-        if ($request->filled('zoek')) {
-            $query->where('titel', 'like', '%' . $request->zoek . '%');
-        }
+    if ($zoek !== '') {
+        $vacatures = $vacatures->filter(function ($vacature) use ($zoek) {
+            $titel = Str::lower(Str::ascii($vacature->titel));
 
-        $vacatures = $query->get();
-
-        return view('vacatures.index', compact('vacatures'));
+            return str_contains($titel, $zoek)
+                || collect(explode(' ', $titel))->contains(fn ($woord) =>
+                    levenshtein($zoek, $woord) <= 2
+                    || (strlen($zoek) >= 4 && levenshtein($zoek, substr($woord, 0, strlen($zoek))) <= 1)
+                );
+        });
     }
 
+    return view('vacatures.index', compact('vacatures'));
+}
     public function create()
     {
         $branches = Branche::all();
@@ -35,13 +40,13 @@ class VacatureController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'titel'           => 'required|string|max:255',
-            'beschrijving'    => 'required|string|max:2000',
-            'uren_per_week'   => 'required|integer|min:1|max:40',
+            'titel' => 'required|string|max:255',
+            'beschrijving' => 'required|string|max:2000',
+            'uren_per_week' => 'required|integer|min:1|max:40',
             'minimumleeftijd' => 'required|integer|min:13|max:21',
-            'uurloon'         => 'nullable|numeric|min:0',
-            'branche_id'      => 'required|exists:branches,id',
-            'bedrijf_id'      => 'required|exists:bedrijven,id',
+            'uurloon' => 'nullable|numeric|min:0',
+            'branche_id' => 'required|exists:branches,id',
+            'bedrijf_id' => 'required|exists:bedrijven,id',
         ]);
 
         // uurloon in euro's omrekenen naar centen; leeg = in overleg (NULL)
@@ -73,13 +78,13 @@ class VacatureController extends Controller
     public function update(Request $request, Vacature $vacature)
     {
         $validated = $request->validate([
-            'titel'           => 'required|string|max:255',
-            'beschrijving'    => 'required|string|max:2000',
-            'uren_per_week'   => 'required|integer|min:1|max:40',
+            'titel' => 'required|string|max:255',
+            'beschrijving' => 'required|string|max:2000',
+            'uren_per_week' => 'required|integer|min:1|max:40',
             'minimumleeftijd' => 'required|integer|min:13|max:21',
-            'uurloon'         => 'nullable|numeric|min:0',
-            'branche_id'      => 'required|exists:branches,id',
-            'bedrijf_id'      => 'required|exists:bedrijven,id',
+            'uurloon' => 'nullable|numeric|min:0',
+            'branche_id' => 'required|exists:branches,id',
+            'bedrijf_id' => 'required|exists:bedrijven,id',
         ]);
 
         $validated['uurloon'] = $request->filled('uurloon')
